@@ -253,6 +253,14 @@ export class AuthService {
     // Invalidate all refresh tokens for this user
     await redis.del(`refresh:${userId}`);
   }
+
+  async updateProfile(userId: string, dto: { firstName?: string; lastName?: string; phone?: string }): Promise<object> {
+    return prisma.user.update({
+      where: { id: userId },
+      data: { ...dto },
+      select: { id: true, firstName: true, lastName: true, email: true, phone: true, role: true, employeeId: true },
+    });
+  }
 }
 
 export const authService = new AuthService();

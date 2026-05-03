@@ -412,6 +412,30 @@ export class PharmacyService {
     return { dispensing, meta: buildPaginationMeta(total, page, limit) };
   }
 
+  async getDashboardStats(facilityId?: string): Promise<object> {
+    const where = { isActive: true, ...(facilityId && { facilityId }) };
+    const thirtyDays = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+    const ninetyDays = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);
+
+    const [totalDrugs, lowStockItems, expiringSoon, pendingPrescriptions] = await Promise.all([
+      prisma.drugInventory.count({ where }),
+      prisma.drugInventory.findMany({
+        where: { ...where, quantity: { lte: 10 } },
+        include: { drug: { select: { name: true } } },
+        take: 10,
+        orderBy: { quantity: 'asc' },
+      }),
+      prisma.drugInventory.count({
+        where: { ...where, expiryDate: { gte: new Date(), lte: ninetyDays } },
+      }),
+      prisma.prescription.count({
+        where: { status: 'ACTIVE', items: { some: { isDispensed: false } } },
+      }),
+    ]);
+
+    return { totalDrugs, lowStock: lowStockItems.length, expiringSoon, pendingPrescriptions, lowStockItems };
+  }
+
   async getPendingPrescriptions(facilityId?: string): Promise<object[]> {
     const prescriptions = await prisma.prescription.findMany({
       where: {

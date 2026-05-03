@@ -7,7 +7,7 @@ import { api } from '../../lib/api';
 export default function LaboratoryDashboard() {
   const { data: orders } = useQuery({
     queryKey: ['lab-orders-today'],
-    queryFn: () => api.get('/laboratory/orders', { params: { limit: 5 } }).then(r => r.data.data),
+    queryFn: () => api.get('/lab/orders', { params: { limit: 5 } }).then(r => r.data.data),
   });
 
   const stats = [
@@ -51,7 +51,7 @@ export default function LaboratoryDashboard() {
           <h3 className="font-semibold text-gray-900">Enter Results</h3>
           <p className="text-sm text-gray-500 mt-1">Enter and review test results</p>
         </Link>
-        <Link to="/laboratory/tests" className="bg-white rounded-xl border border-gray-200 p-6 hover:border-primary-300 hover:shadow-sm transition-all">
+        <Link to="/laboratory/catalog" className="bg-white rounded-xl border border-gray-200 p-6 hover:border-primary-300 hover:shadow-sm transition-all">
           <FlaskConical className="h-8 w-8 text-purple-600 mb-3" />
           <h3 className="font-semibold text-gray-900">Test Catalog</h3>
           <p className="text-sm text-gray-500 mt-1">Manage available lab tests</p>

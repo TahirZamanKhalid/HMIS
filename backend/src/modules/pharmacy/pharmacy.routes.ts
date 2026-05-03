@@ -7,6 +7,8 @@ const router = Router();
 
 router.use(authenticate);
 
+router.get('/dashboard', pharmacyController.getDashboardStats.bind(pharmacyController));
+
 // ─── Drug Categories ───────────────────────────────────────────────────────────
 router.post(
   '/categories',

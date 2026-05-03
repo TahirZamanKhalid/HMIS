@@ -154,6 +154,13 @@ export class BillingService {
     return payment;
   }
 
+  async cancelInvoice(id: string): Promise<object> {
+    const invoice = await prisma.invoice.findUnique({ where: { id } });
+    if (!invoice) throw new NotFoundError('Invoice not found');
+    if (invoice.status === 'PAID') throw new BusinessRuleError('Cannot cancel a paid invoice');
+    return prisma.invoice.update({ where: { id }, data: { status: 'CANCELLED' } });
+  }
+
   async getDashboardStats(facilityId?: string): Promise<object> {
     const where = facilityId ? { facilityId } : {};
     const today = new Date(); today.setHours(0, 0, 0, 0);

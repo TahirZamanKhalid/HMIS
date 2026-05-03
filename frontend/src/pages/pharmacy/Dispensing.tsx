@@ -12,12 +12,12 @@ export default function Dispensing() {
 
   const { data, isLoading } = useQuery({
     queryKey: ['pending-prescriptions', search],
-    queryFn: () => api.get('/pharmacy/pending-prescriptions', { params: { search } }).then(r => r.data.data),
+    queryFn: () => api.get('/pharmacy/prescriptions/pending', { params: { search } }).then(r => r.data.data),
   });
 
   const dispense = useMutation({
     mutationFn: ({ prescriptionId, items }: { prescriptionId: string; items: any[] }) =>
-      api.post('/pharmacy/dispense', { prescriptionId, items }),
+      api.post('/pharmacy/dispensing', { prescriptionId, items }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['pending-prescriptions'] });
       setSelected(null);

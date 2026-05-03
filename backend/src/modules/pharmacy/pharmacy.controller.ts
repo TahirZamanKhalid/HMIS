@@ -40,6 +40,13 @@ const createCategorySchema = z.object({
 });
 
 export class PharmacyController {
+  async getDashboardStats(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const stats = await pharmacyService.getDashboardStats(req.query.facilityId as string);
+      sendSuccess(res, stats, 'Pharmacy stats retrieved');
+    } catch (err) { next(err); }
+  }
+
   async createCategory(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const dto = createCategorySchema.parse(req.body);

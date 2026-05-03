@@ -39,6 +39,10 @@ const MorbidityReport = lazy(() => import('./pages/reports/MorbidityReport'));
 const UserManagement = lazy(() => import('./pages/admin/UserManagement'));
 const FacilityManagement = lazy(() => import('./pages/admin/FacilityManagement'));
 const SystemSettings = lazy(() => import('./pages/admin/SystemSettings'));
+const Profile = lazy(() => import('./pages/profile/Profile'));
+const LabTestCatalog = lazy(() => import('./pages/laboratory/LabTestCatalog'));
+const InvoiceDetail = lazy(() => import('./pages/billing/InvoiceDetail'));
+const InventoryReport = lazy(() => import('./pages/reports/InventoryReport'));
 
 export default function App() {
   return (
@@ -83,14 +87,15 @@ export default function App() {
 
           {/* Laboratory */}
           <Route path="laboratory" element={<LaboratoryDashboard />} />
+          <Route path="laboratory/catalog" element={<LabTestCatalog />} />
           <Route path="laboratory/orders" element={<LabOrders />} />
-          <Route path="laboratory/results" element={<LabResults />} />
+          <Route path="laboratory/results/:id" element={<LabResults />} />
 
           {/* Billing */}
           <Route path="billing" element={<BillingDashboard />} />
           <Route path="billing/invoices" element={<InvoiceList />} />
           <Route path="billing/invoices/new" element={<InvoiceForm />} />
-          <Route path="billing/invoices/:id" element={<InvoiceForm />} />
+          <Route path="billing/invoices/:id" element={<InvoiceDetail />} />
           <Route path="billing/invoices/:id/payment" element={<PaymentForm />} />
 
           {/* Insurance */}
@@ -104,6 +109,10 @@ export default function App() {
           <Route path="reports/ipd" element={<IPDReport />} />
           <Route path="reports/financial" element={<FinancialReport />} />
           <Route path="reports/morbidity" element={<MorbidityReport />} />
+          <Route path="reports/inventory" element={<InventoryReport />} />
+
+          {/* Profile */}
+          <Route path="profile" element={<Profile />} />
 
           {/* Admin */}
           <Route path="admin/users" element={<UserManagement />} />

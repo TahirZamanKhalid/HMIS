@@ -16,6 +16,9 @@ router.post('/logout', authenticate, authController.logout.bind(authController))
 // GET /api/auth/me (protected)
 router.get('/me', authenticate, authController.me.bind(authController));
 
+// PATCH /api/auth/me (protected)
+router.patch('/me', authenticate, authController.updateProfile.bind(authController));
+
 // POST /api/auth/change-password (protected)
 router.post(
   '/change-password',

@@ -87,8 +87,8 @@ const navItems: NavItem[] = [
     permission: 'laboratory',
     children: [
       { label: 'Dashboard', path: '/laboratory' },
+      { label: 'Test Catalog', path: '/laboratory/catalog' },
       { label: 'Lab Orders', path: '/laboratory/orders' },
-      { label: 'Lab Results', path: '/laboratory/results' },
     ],
   },
   {
@@ -124,6 +124,7 @@ const navItems: NavItem[] = [
       { label: 'IPD Report', path: '/reports/ipd' },
       { label: 'Financial', path: '/reports/financial' },
       { label: 'Morbidity', path: '/reports/morbidity' },
+      { label: 'Inventory', path: '/reports/inventory' },
     ],
   },
 ];

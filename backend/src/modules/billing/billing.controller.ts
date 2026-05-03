@@ -53,6 +53,13 @@ export class BillingController {
     } catch (err) { next(err); }
   }
 
+  async cancelInvoice(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const invoice = await billingService.cancelInvoice(req.params.id);
+      sendSuccess(res, invoice, 'Invoice cancelled');
+    } catch (err) { next(err); }
+  }
+
   async recordPayment(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const dto = recordPaymentSchema.parse(req.body);

@@ -138,33 +138,27 @@ export class ReportsService {
 
   async getInventoryReport(query: Record<string, unknown>): Promise<object> {
     const facilityId = query.facilityId as string | undefined;
+    const base = { isActive: true, ...(facilityId && { facilityId }) };
 
-    const [totalDrugs, lowStock, expiringSoon, expired] = await Promise.all([
-      prisma.drugInventory.count({ where: facilityId ? { facilityId } : {} }),
+    const [totalDrugs, lowStock, expiringSoon, expired, lowStockItems] = await Promise.all([
+      prisma.drugInventory.count({ where: base }),
+      prisma.drugInventory.count({ where: { ...base, quantity: { lte: 10 } } }),
       prisma.drugInventory.count({
         where: {
-          ...(facilityId && { facilityId }),
-          currentStock: { lte: prisma.drugInventory.fields.reorderLevel },
+          ...base,
+          expiryDate: { gte: new Date(), lte: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000) },
         },
       }),
-      prisma.drugInventory.count({
-        where: {
-          ...(facilityId && { facilityId }),
-          expiryDate: {
-            gte: new Date(),
-            lte: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
-          },
-        },
-      }),
-      prisma.drugInventory.count({
-        where: {
-          ...(facilityId && { facilityId }),
-          expiryDate: { lt: new Date() },
-        },
+      prisma.drugInventory.count({ where: { ...base, expiryDate: { lt: new Date() } } }),
+      prisma.drugInventory.findMany({
+        where: { ...base, quantity: { lte: 10 } },
+        include: { drug: { select: { name: true, genericName: true, unit: true } } },
+        orderBy: { quantity: 'asc' },
+        take: 20,
       }),
     ]);
 
-    return { totalDrugs, lowStock, expiringSoon, expired };
+    return { totalDrugs, lowStock, expiringSoon, expired, lowStockItems };
   }
 }
 

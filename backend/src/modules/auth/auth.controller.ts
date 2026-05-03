@@ -13,6 +13,12 @@ const refreshSchema = z.object({
   refreshToken: z.string().min(1, 'Refresh token is required'),
 });
 
+const updateProfileSchema = z.object({
+  firstName: z.string().min(1).optional(),
+  lastName: z.string().min(1).optional(),
+  phone: z.string().optional(),
+});
+
 const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
   newPassword: z
@@ -70,6 +76,15 @@ export class AuthController {
     } catch (err) {
       next(err);
     }
+  }
+
+  async updateProfile(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const userId = req.user!.userId;
+      const dto = updateProfileSchema.parse(req.body);
+      const user = await authService.updateProfile(userId, dto);
+      sendSuccess(res, user, 'Profile updated');
+    } catch (err) { next(err); }
   }
 
   async changePassword(req: Request, res: Response, next: NextFunction): Promise<void> {

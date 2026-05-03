@@ -12,11 +12,11 @@ export default function LabOrders() {
 
   const { data, isLoading } = useQuery({
     queryKey: ['lab-orders', search, statusFilter],
-    queryFn: () => api.get('/laboratory/orders', { params: { search, status: statusFilter || undefined, limit: 50 } }).then(r => r.data.data),
+    queryFn: () => api.get('/lab/orders', { params: { search, status: statusFilter || undefined, limit: 50 } }).then(r => r.data.data),
   });
 
   const collect = useMutation({
-    mutationFn: (id: string) => api.post(`/laboratory/orders/${id}/collect`),
+    mutationFn: (id: string) => api.post(`/lab/orders/${id}/collect`),
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['lab-orders'] }); toast.success('Sample marked as collected'); },
     onError: () => toast.error('Operation failed'),
   });
@@ -97,7 +97,7 @@ export default function LabOrders() {
                       </button>
                     )}
                     {order.status === 'SAMPLE_COLLECTED' && (
-                      <a href={`/laboratory/results/${order.id}`} className="flex items-center gap-1 text-xs bg-green-600 text-white px-2.5 py-1.5 rounded-lg hover:bg-green-700">
+                      <a href={`/lab/results/${order.id}`} className="flex items-center gap-1 text-xs bg-green-600 text-white px-2.5 py-1.5 rounded-lg hover:bg-green-700">
                         <CheckCircle className="h-3.5 w-3.5" /> Enter Results
                       </a>
                     )}

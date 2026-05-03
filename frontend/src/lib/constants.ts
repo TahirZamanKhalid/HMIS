@@ -1,30 +1,30 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 export const ROLES = {
-  SUPER_ADMIN: 'super_admin',
-  ADMIN: 'admin',
-  DOCTOR: 'doctor',
-  NURSE: 'nurse',
-  PHARMACIST: 'pharmacist',
-  LAB_TECHNICIAN: 'lab_technician',
-  BILLING_CLERK: 'billing_clerk',
-  RECEPTIONIST: 'receptionist',
-  INSURANCE_OFFICER: 'insurance_officer',
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  ADMIN: 'ADMIN',
+  DOCTOR: 'DOCTOR',
+  NURSE: 'NURSE',
+  PHARMACIST: 'PHARMACIST',
+  LAB_TECHNICIAN: 'LAB_TECHNICIAN',
+  ACCOUNTANT: 'ACCOUNTANT',
+  RECEPTIONIST: 'RECEPTIONIST',
+  INSURANCE_OFFICER: 'INSURANCE_OFFICER',
 } as const;
 
 export const ROLE_PERMISSIONS: Record<string, string[]> = {
-  super_admin: ['*'],
-  admin: [
+  SUPER_ADMIN: ['*'],
+  ADMIN: [
     'dashboard', 'patients', 'opd', 'ipd', 'pharmacy', 'laboratory',
     'billing', 'insurance', 'reports', 'admin.users', 'admin.facility',
   ],
-  doctor: ['dashboard', 'patients', 'opd', 'ipd', 'laboratory', 'reports.opd', 'reports.ipd'],
-  nurse: ['dashboard', 'patients', 'opd', 'ipd', 'laboratory'],
-  pharmacist: ['dashboard', 'pharmacy', 'patients'],
-  lab_technician: ['dashboard', 'laboratory', 'patients'],
-  billing_clerk: ['dashboard', 'billing', 'patients', 'reports.financial'],
-  receptionist: ['dashboard', 'patients', 'opd'],
-  insurance_officer: ['dashboard', 'insurance', 'billing', 'patients'],
+  DOCTOR: ['dashboard', 'patients', 'opd', 'ipd', 'laboratory', 'reports'],
+  NURSE: ['dashboard', 'patients', 'opd', 'ipd', 'laboratory'],
+  PHARMACIST: ['dashboard', 'pharmacy', 'patients'],
+  LAB_TECHNICIAN: ['dashboard', 'laboratory', 'patients'],
+  ACCOUNTANT: ['dashboard', 'billing', 'patients', 'reports'],
+  RECEPTIONIST: ['dashboard', 'patients', 'opd', 'billing'],
+  INSURANCE_OFFICER: ['dashboard', 'insurance', 'billing', 'patients'],
 };
 
 export const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
